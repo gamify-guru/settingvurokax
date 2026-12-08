@@ -204,28 +204,6 @@ h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px,11.5
 }
 
 /* print */
-/* ---- карты уроков из «Свитка уроков» ---- */
-.lessons{margin:4px 0 18px;padding:14px;border-radius:20px;border:1.5px solid rgba(255,209,102,.35);background:rgba(255,209,102,.06)}
-.lessons-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.lessons-head .btn{min-height:46px}
-.lessons-note{margin:0;flex:1;min-width:220px;color:var(--muted);font-size:15px}
-.lessons a{color:var(--gold);font-weight:600;text-underline-offset:3px}
-.lessons-empty{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);color:#f5f2ff;font-size:15px}
-.lessons-fresh{margin:10px 0 0;color:#ffe7b0;font-size:14px}
-.tabs{display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.tab{flex:none;max-width:280px;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:rgba(255,255,255,.07);color:#f5f2ff;font:600 14px/1.2 var(--body);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tab:hover{background:rgba(255,255,255,.14)}
-.tab[aria-selected="true"]{background:linear-gradient(145deg,#ffd166,#ffa83a);border-color:transparent;color:#2b1700;box-shadow:0 4px 14px rgba(255,160,50,.3)}
-.tab.gone{border-style:dashed;opacity:.85}
-.tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.view-info{margin:0 0 14px;color:var(--muted);font-size:15px}
-.view-info b{color:#fff}
-.view-info .view-link{color:var(--gold);font-weight:600;text-underline-offset:3px;white-space:nowrap}
-.actions-grid .wide{grid-column:1/-1}
-.lessons [hidden],.view-info[hidden],.example-line[hidden],.actions-grid [hidden],#sheetFromSvitok[hidden]{display:none!important}
-body.lesson-view .hub-title{font-size:40px}
-.print-sheet .ps-page{break-before:page;page-break-before:always}
-
 @media print{
   @page{margin:16mm}
   body{background:#fff!important;color:#111;overflow:visible}
@@ -264,17 +242,6 @@ body.lesson-view .hub-title{font-size:40px}
   </section>
   <p class="example-line"><span>Не знаете, с чего начать?</span> <button type="button" class="link-btn" id="btnExample">Заполнить примером</button></p>
 
-  <section class="lessons" id="lessons" aria-label="Карты уроков из «Свитка уроков»">
-    <div class="lessons-head">
-      <button type="button" class="btn primary" id="btnImport">📜 Взять уроки из «Свитка уроков»</button>
-      <p class="lessons-note" id="lessonsNote">Для каждого урока из <a href="../switokurokov/">«Свитка уроков»</a> появится своя майнд-карта.</p>
-    </div>
-    <p class="lessons-empty" id="lessonsEmpty" hidden>В «Свитке уроков» пока нет ни одного урока. <a href="../switokurokov/">Откройте «Свиток уроков»</a>, заполните хотя бы один урок и вернитесь сюда — карты появятся сами.</p>
-    <p class="lessons-fresh" id="lessonsFresh" hidden></p>
-    <div class="tabs" id="viewTabs" role="tablist" aria-label="Какую карту показать" hidden></div>
-  </section>
-  <p class="view-info" id="viewInfo" hidden></p>
-
   <section class="map" id="map" aria-label="Майндкарта сеттинга">
     <svg class="paths" id="paths" aria-hidden="true" focusable="false"></svg>
     <button type="button" class="hub" id="hub">
@@ -300,7 +267,6 @@ body.lesson-view .hub-title{font-size:40px}
       <button type="button" class="btn primary" id="btnCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h9a2 2 0 0 1 2 2v11M6 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Скопировать текстом</button>
       <button type="button" class="btn primary" id="btnPng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Скачать картинкой</button>
       <button type="button" class="btn" id="btnPrint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Печать</button>
-      <button type="button" class="btn wide" id="btnPrintAll" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Печать всех карт (сеттинг + уроки)</button>
       <button type="button" class="btn ghost" id="btnClear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Очистить</button>
     </div>
   </section>
@@ -330,7 +296,7 @@ body.lesson-view .hub-title{font-size:40px}
     </button>
     <p class="hint-box" id="hintBox" hidden></p>
     <textarea id="sheetText" rows="5" maxlength="500" aria-labelledby="sheetQ" placeholder="Напишите свой ответ"></textarea>
-    <div class="sheet-meta"><button type="button" class="link-btn small" id="sheetErase">Стереть ответ</button><button type="button" class="link-btn small" id="sheetFromSvitok" hidden>Вернуть текст из «Свитка»</button><span id="counter" class="counter">0 / 500</span></div>
+    <div class="sheet-meta"><button type="button" class="link-btn small" id="sheetErase">Стереть ответ</button><span id="counter" class="counter">0 / 500</span></div>
     <div class="sheet-actions">
       <button type="button" class="btn primary" id="sheetSave">Сохранить</button>
       <button type="button" class="btn" id="sheetNext">Далее</button>
@@ -378,7 +344,7 @@ body.lesson-view .hub-title{font-size:40px}
 var STORE_KEY='gk_setting_map_v1';
 var DONE_KEY='gk_setting_map_done_v1';
 
-var SETTING_NODES=[
+var NODES=[
   {id:'place',  n:1, title:'Место', q:'Где живут ваши уроки?', ex:'например, зимний отель', core:true},
   {id:'mood',   n:2, title:'Атмосфера', q:'Какое настроение держит этот мир?', ex:'например, суета и снег за окном', core:true},
   {id:'problem',n:3, title:'Общая проблема', q:'Что не так в мире, пока идут занятия?', ex:'например, гости требуют невозможного', core:true},
@@ -387,15 +353,6 @@ var SETTING_NODES=[
   {id:'topics', n:5, title:'Какие темы мир держит', q:'Какие учебные темы этот мир может удержать? Если четырёх частей нет, мир остаётся картинкой на слайде.', ex:'например, грамматика просьб или подготовка к ЕГЭ', core:false, tag:'итог'},
   {id:'absent', n:6, title:'Чего в мире специально нет', q:'Что вы нарочно не пускаете в этот мир?', ex:'например, баллы за каждое слово', core:false, tag:'по желанию'}
 ];
-var LESSON_NODES=[
-  {id:'l_scene',  n:1, title:'Где в мире', q:'Где в мире проекта проходит этот урок?', ex:'например, ресепшен отеля, звонки гостей', core:true},
-  {id:'l_goal',   n:2, title:'Цель и тема', q:'Какая цель у урока, какой предмет и какая тема?', ex:'например, Навык · Английский язык, тема: want/expect someone to do', core:true},
-  {id:'l_outcome',n:3, title:'Ученик сможет', q:'Что ученик сможет сделать после урока?', ex:'например, передать просьбу гостя', core:true},
-  {id:'l_game',   n:4, title:'Игра', q:'В какую игру играем на этом уроке?', ex:'например, Звонки: Room 12 wants us to bring blankets', core:true},
-  {id:'l_when',   n:5, title:'Когда и как прошло', q:'Когда урок и как он прошёл?', ex:'например, 12 декабря · Сыграно · оценка 5 из 5', core:false, tag:'итог'},
-  {id:'l_notes',  n:6, title:'Заметки', q:'Что важно не забыть про этот урок?', ex:'например, этап 3 из 5, 7-8 класс', core:false, tag:'по желанию'}
-];
-var NODES=SETTING_NODES;
 var CORE=NODES.filter(function(x){return x.core;});
 
 var EXAMPLE={
@@ -419,177 +376,11 @@ function load(){
   return d;
 }
 function persist(){
-  if(view!=='setting'){var L=curLesson();if(L){L.map=state;saveLessons();}return;}
-  settingState=state;
   var raw=JSON.stringify(state);
   try{window.localStorage.setItem(STORE_KEY,raw);}catch(e){memory=raw;}
 }
-var settingState=load();
-var state=settingState;
-var view='setting';
-function val(id){var src=(id==='project')?settingState:state;var v=src[id];return typeof v==='string'?v:'';}
-function curLesson(){for(var i=0;i<les.lessons.length;i++){if(les.lessons[i].id===view)return les.lessons[i];}return null;}
-
-/* ---------- карты уроков: данные из «Свитка уроков» (тот же сайт, только чтение) ---------- */
-var LES_KEY='gk_setting_lessons_v1';
-var SVITOK_KEY='svitok-urokov-v1',SVITOK_META='svitok-urokov-meta-v1';
-var lesMemory=null;
-function loadLessons(){
-  var raw=null;try{raw=window.localStorage.getItem(LES_KEY);}catch(e){raw=lesMemory;}
-  var d=null;try{d=raw?JSON.parse(raw):null;}catch(e){d=null;}
-  if(!d||typeof d!=='object'||!Array.isArray(d.lessons))d={lessons:[],sig:'',active:'setting'};
-  d.lessons=d.lessons.filter(function(l){return l&&typeof l==='object'&&l.id;}).map(function(l){
-    l.map=(l.map&&typeof l.map==='object')?l.map:{};l.src=(l.src&&typeof l.src==='object')?l.src:{};l.edited=(l.edited&&typeof l.edited==='object')?l.edited:{};return l;});
-  return d;
-}
-var les=loadLessons();
-function saveLessons(){
-  les.active=view;
-  var raw=JSON.stringify(les);
-  try{window.localStorage.setItem(LES_KEY,raw);}catch(e){lesMemory=raw;}
-}
-function sstr(v){return (v===undefined||v===null)?'':String(v);}
-function readSvitok(){
-  var rows=[],m={};
-  try{rows=JSON.parse(window.localStorage.getItem(SVITOK_KEY)||'[]');}catch(e){rows=[];}
-  try{m=JSON.parse(window.localStorage.getItem(SVITOK_META)||'{}')||{};}catch(e){m={};}
-  if(!Array.isArray(rows))rows=[];
-  rows=rows.filter(function(r){return r&&typeof r==='object';}).map(function(r){
-    var rt=parseInt(r.rating,10);
-    return {day:sstr(r.day),goal:sstr(r.goal),subject:sstr(r.subject),topic:sstr(r.topic).trim(),outcome:sstr(r.outcome).trim(),
-      game:sstr(r.game).trim(),scene:sstr(r.scene).trim(),played:!!r.played,rating:(rt>=1&&rt<=5)?rt:0,notes:sstr(r.notes).trim(),link:sstr(r.link).trim()};
-  }).filter(function(r){return !!(r.day||r.goal||(r.subject&&r.subject!=='Английский язык')||r.topic||r.outcome||r.game||r.scene||r.played||r.rating||r.notes||r.link);});
-  var world=sstr(m.world).trim();
-  return {rows:rows,world:world,sig:JSON.stringify([rows,world])};
-}
-var MON_S=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
-var MON_L=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-function dmy(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?{d:parseInt(m[3],10),m:parseInt(m[2],10)-1,y:m[1]}:null;}
-function dateShort(s){var x=dmy(s);return x?x.d+' '+MON_S[x.m]:'';}
-function dateLong(s){var x=dmy(s);return x?x.d+' '+MON_L[x.m]+' '+x.y:'';}
-function cut(t,n){t=oneLine(t);return t.length>n?t.slice(0,n-1).trim()+'…':t;}
-function lessonSrc(r,world){
-  var g=[r.goal,r.subject].filter(Boolean).join(' · ');
-  var when=[];
-  if(r.day)when.push(dateLong(r.day));
-  if(r.played)when.push('Сыграно');else if(r.day||r.rating)when.push('Ещё не сыграно');
-  if(r.rating)when.push('оценка '+r.rating+' из 5');
-  return {
-    l_scene:r.scene||(world?'Мир проекта: '+world:''),
-    l_goal:(g&&r.topic)?g+'\nТема: '+r.topic:(g||(r.topic?'Тема: '+r.topic:'')),
-    l_outcome:r.outcome,
-    l_game:r.game,
-    l_when:when.join(' · '),
-    l_notes:r.notes+(r.link?(r.notes?'\n':'')+'Ссылка на урок: '+r.link:'')
-  };
-}
-function syncLessons(manual){
-  var sv=readSvitok();
-  showEmpty(sv.rows.length===0);
-  if(!sv.rows.length){
-    if(manual)toast('В «Свитке уроков» пока нет уроков');
-    renderTabs();return;
-  }
-  var old=les.lessons.slice(),used={},next=[],kept=0;
-  function sigOf(src){return [src.l_goal,src.l_game,src.l_scene].join('|');}
-  sv.rows.forEach(function(r,i){
-    var src=lessonSrc(r,sv.world),id='lesson-'+(i+1),prev=null;
-    /* сначала ищем тот же урок по содержанию (если строки в Свитке переставили), потом по номеру */
-    old.forEach(function(l){if(!prev&&!used[l.id]&&!l.gone&&sigOf(l.src)===sigOf(src))prev=l;});
-    if(!prev)old.forEach(function(l){if(!prev&&!used[l.id]&&!l.gone&&l.id===id)prev=l;});
-    if(prev)used[prev.id]=true;
-    var L={id:id,n:i+1,day:r.day,topic:r.topic,subject:r.subject,goal:r.goal,link:r.link,world:sv.world,src:src,map:{},edited:{}};
-    LESSON_NODES.forEach(function(nd){
-      var k=nd.id;
-      if(prev&&prev.edited[k]&&sstr(prev.map[k])!==sstr(src[k])){L.map[k]=sstr(prev.map[k]);L.edited[k]=true;kept++;}
-      else L.map[k]=src[k]||'';
-    });
-    next.push(L);
-  });
-  /* урок убрали из Свитка, но в его карте есть ваши правки: не теряем, помечаем */
-  old.forEach(function(l){
-    if(used[l.id])return;
-    if(Object.keys(l.edited).some(function(k){return l.edited[k];})){
-      l.gone=true;l.id='gone-'+(l.goneId||(l.goneId=Date.now().toString(36)+Math.floor(Math.random()*1e4)));next.push(l);
-    }
-  });
-  var firstTime=les.lessons.length===0;
-  var wasView=view;
-  les.lessons=next;les.sig=sv.sig;
-  if(wasView!=='setting'&&!curLesson())view='setting';
-  saveLessons();
-  renderTabs();
-  if(view!=='setting')switchView(view,true);
-  var cnt=sv.rows.length,word=plural(cnt,'урок','урока','уроков'),mword=plural(cnt,'карта','карты','карт');
-  var msg=(firstTime?'Готово: ':'Обновлено из «Свитка»: ')+cnt+' '+mword+' — по одной на каждый урок';
-  if(kept)msg+='. Ваши правки сохранены ('+kept+')';
-  if(manual||firstTime)toast(msg);
-  var fr=$('lessonsFresh');fr.hidden=false;
-  fr.textContent='Сейчас в «Свитке уроков» '+cnt+' '+word+'. Карты обновляются сами, когда вы возвращаетесь на эту страницу; ваши правки в кружках не стираются.';
-  if(manual&&view==='setting')switchView(next[0].id);
-}
-function plural(n,a,b,c){var m10=n%10,m100=n%100;return (m10===1&&m100!==11)?a:(m10>=2&&m10<=4&&(m100<12||m100>14))?b:c;}
-function showEmpty(on){$('lessonsEmpty').hidden=!on;}
-function tabLabel(L){
-  if(L.gone)return 'Урок '+L.n+' (нет в Свитке)';
-  return 'Урок '+L.n+(L.day?' · '+dateShort(L.day):'')+(L.topic?' · '+cut(L.topic,26):(L.subject?' · '+L.subject:''));
-}
-function renderTabs(){
-  var host=$('viewTabs');host.textContent='';
-  $('btnImport').textContent=les.lessons.length?'📜 Обновить из «Свитка уроков»':'📜 Взять уроки из «Свитка уроков»';
-  $('btnPrintAll').hidden=!les.lessons.length;
-  if(!les.lessons.length){host.hidden=true;return;}
-  host.hidden=false;
-  var items=[{id:'setting',label:'🌍 Сеттинг проекта'}].concat(les.lessons.map(function(L){return {id:L.id,label:'📜 '+tabLabel(L),gone:L.gone,full:tabLabel(L)};}));
-  items.forEach(function(it){
-    var b=el('button','tab'+(it.gone?' gone':''),it.label);
-    b.type='button';b.setAttribute('role','tab');b.setAttribute('data-view',it.id);
-    b.setAttribute('aria-selected',String(it.id===view));b.tabIndex=(it.id===view)?0:-1;
-    if(it.full)b.title=it.full;
-    b.addEventListener('click',function(){switchView(it.id);});
-    b.addEventListener('keydown',function(e){
-      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();
-      var all=[].slice.call(host.querySelectorAll('.tab')),k=all.indexOf(b)+(e.key==='ArrowRight'?1:-1);
-      k=(k+all.length)%all.length;all[k].click();all[k].focus();
-    });
-    host.appendChild(b);
-  });
-  var cur=host.querySelector('[aria-selected="true"]');
-  if(cur&&cur.scrollIntoView&&host.scrollWidth>host.clientWidth){host.scrollLeft=Math.max(0,cur.offsetLeft-host.clientWidth/2+cur.offsetWidth/2);}
-}
-function switchView(id,quiet){
-  var L=null;
-  if(id!=='setting'){view=id;L=curLesson();if(!L)id='setting';}
-  view=id;
-  NODES=L?LESSON_NODES:SETTING_NODES;
-  CORE=NODES.filter(function(x){return x.core;});
-  state=L?L.map:settingState;
-  document.body.classList.toggle('lesson-view',!!L);
-  $('map').setAttribute('aria-label',L?'Майнд-карта урока '+L.n:'Майндкарта сеттинга');
-  document.querySelector('.hub-title').textContent=L?'Урок '+L.n:'Сеттинг';
-  document.querySelector('.hub-text').textContent=L?hubText(L):'Один мир на весь проект, не картинка на слайде';
-  document.querySelector('.example-line').hidden=!!L;
-  var vi=$('viewInfo');
-  if(L){
-    vi.hidden=false;vi.textContent='';
-    vi.appendChild(document.createTextNode('Карта '));var b1=el('b','',tabLabel(L));vi.appendChild(b1);
-    vi.appendChild(document.createTextNode(L.gone?'. Этого урока больше нет в «Свитке уроков», карта сохранена из-за ваших правок.':'. Данные взяты из «Свитка уроков». Нажмите на кружок, чтобы поправить текст только в этой карте.'));
-    var href=safeLessonLink(L.link);
-    if(href){vi.appendChild(document.createTextNode(' '));var a=el('a','view-link','Открыть урок ↗');a.href=href;a.target='_blank';a.rel='noopener';vi.appendChild(a);}
-  }else vi.hidden=true;
-  $('btnClear').lastChild.textContent=L?'Очистить карту урока':'Очистить';
-  buildNodes();
-  sessionDone=complete();
-  renderAll();
-  renderTabs();
-  if(!quiet)saveLessons();
-}
-function safeLessonLink(u){u=sstr(u).trim();if(!/^https?:\/\//i.test(u))return '';try{return new URL(u).href;}catch(e){return '';}}
-function hubText(L){
-  var t=L.topic||L.subject||'Тема не указана';
-  return cut(t,60);
-}
-window.__lessonsApi={sync:function(){syncLessons(true);},view:function(){return view;},switchView:switchView,data:function(){return les;}};
+var state=load();
+function val(id){var v=state[id];return typeof v==='string'?v:'';}
 function filled(id){return val(id).trim().length>0;}
 function coreCount(){return CORE.filter(function(x){return filled(x.id);}).length;}
 function complete(){return coreCount()===CORE.length;}
@@ -638,7 +429,7 @@ function buildNodes(){
 function renderNode(nd){
   var o=nodeEls[nd.id],f=filled(nd.id);
   o.btn.classList.toggle('filled',f);
-  var preview=view==='setting'?oneLine(val(nd.id)):oneLine(val(nd.id).replace(/\s*\n\s*/g,' · '));
+  var preview=oneLine(val(nd.id));
   o.a.hidden=!f;o.a.textContent=preview;
   o.cta.style.display=f?'none':'inline-flex';
   o.btn.setAttribute('aria-label',nd.n+'. '+nd.title+'. '+(f?'Заполнено: '+preview+'. Нажмите, чтобы изменить':'Не заполнено. Нажмите, чтобы ответить'));
@@ -648,18 +439,17 @@ function renderAll(){
   var c=coreCount();
   var dots=$('dots');dots.textContent='';
   for(var i=0;i<CORE.length;i++){var d=document.createElement('i');if(i<c)d.className='on';dots.appendChild(d);}
-  var DONE_WORD=view==='setting'?'Мир собран':'Карта урока собрана';
-  $('progressText').textContent=complete()?DONE_WORD:'Собрано '+c+' из '+CORE.length;
+  $('progressText').textContent=complete()?'Мир собран':'Собрано '+c+' из '+CORE.length;
   $('hub').classList.toggle('complete',complete());
-  $('hub').setAttribute('aria-label',$('hub').querySelector('.hub-title').textContent+'. '+$('hub').querySelector('.hub-text').textContent+'. '+(complete()?DONE_WORD+'.':'Собрано '+c+' из '+CORE.length+'. Нажмите, чтобы перейти к следующему пункту.'));
+  $('hub').setAttribute('aria-label','Сеттинг. Один мир на весь проект, не картинка на слайде. '+(complete()?'Мир собран.':'Собрано '+c+' из '+CORE.length+'. Нажмите, чтобы перейти к следующему пункту.'));
   var done=$('done');
-    done.hidden=!complete()||view!=='setting';
+    done.hidden=!complete();
   $('doneText').textContent=filled('topics')
     ?'Все четыре части на месте, и темы выбраны. Это уже не картинка на слайде, а мир, в котором можно вести уроки.'
     :'Все четыре части на месте. Осталось выбрать, какие учебные темы мир будет держать.';
   var prev=sessionDone;
   sessionDone=complete();
-  if(complete()&&!prev&&userAction&&view==='setting'){burst();}
+  if(complete()&&!prev&&userAction){burst();}
   var p=$('project');if(document.activeElement!==p)p.value=val('project');
   drawPaths();
 }
@@ -749,23 +539,12 @@ function openSheet(i){
   $('sheetNext').hidden=(i===NODES.length-1);
   $('sheetNext').textContent='Далее';
   $('sheetErase').hidden=false;
-  updateFromSvitokBtn();
   openOverlay(sheetOverlay,sheetText);
 }
-function updateFromSvitokBtn(){
-  var b=$('sheetFromSvitok'),L=view!=='setting'?curLesson():null;
-  b.hidden=!(L&&!L.gone&&current>=0&&sstr(L.src[NODES[current].id])!==sheetText.value);
-}
-$('sheetFromSvitok').addEventListener('click',function(){
-  var L=curLesson();if(!L||current<0)return;
-  sheetText.value=sstr(L.src[NODES[current].id]);updateCounter();commit();sheetText.focus();toast('Текст из «Свитка уроков» возвращён');
-});
 function updateCounter(){$('counter').textContent=sheetText.value.length+' / '+sheetText.maxLength;}
 function commit(){
   if(current<0)return;
-  var key=NODES[current].id;
-  state[key]=sheetText.value;
-  if(view!=='setting'){var L=curLesson();if(L)L.edited[key]=(sstr(sheetText.value)!==sstr(L.src[key]));updateFromSvitokBtn();}
+  state[NODES[current].id]=sheetText.value;
   persist();userAction=true;renderAll();
 }
 function closeSheet(){
@@ -789,7 +568,7 @@ $('hintBtn').addEventListener('click',function(){
 sheetOverlay.addEventListener('mousedown',function(e){if(e.target===sheetOverlay)closeSheet();});
 
 /* project */
-$('project').addEventListener('input',function(){settingState.project=this.value;var keep=state,v=view;view='setting';state=settingState;persist();view=v;state=keep;});
+$('project').addEventListener('input',function(){state.project=this.value;persist();});
 
 /* hub: next empty */
 $('hub').addEventListener('click',function(){
@@ -808,17 +587,10 @@ $('confirmYes').addEventListener('click',function(){var cb=confirmCb;closeConfir
 $('confirmNo').addEventListener('click',closeConfirm);
 $('confirmOverlay').addEventListener('mousedown',function(e){if(e.target===this)closeConfirm();});
 
-function anyData(){return (view==='setting'&&state.project&&state.project.trim())||NODES.some(function(n){return filled(n.id);});}
+function anyData(){return state.project&&state.project.trim()||NODES.some(function(n){return filled(n.id);});}
 
 $('btnClear').addEventListener('click',function(){
   if(!anyData()){toast('Карта и так пустая');return;}
-  if(view!=='setting'){
-    ask('Очистить карту урока?','Тексты в кружках этой карты будут стёрты. «Свиток уроков» не изменится: вернуть его данные можно кнопкой «Обновить из «Свитка уроков»».','Да, очистить',function(){
-      var L=curLesson();if(!L)return;
-      L.map={};L.edited={};state=L.map;persist();sessionDone=false;userAction=false;renderAll();toast('Карта урока очищена');
-    });
-    return;
-  }
   ask('Очистить карту?','Все ваши ответы и название проекта будут стёрты. Это нельзя отменить.','Да, очистить',function(){
     state={};persist();sessionDone=false;userAction=false;renderAll();toast('Карта очищена');
   });
@@ -834,11 +606,9 @@ $('btnExample').addEventListener('click',function(){
 
 /* ---------- text export ---------- */
 function buildText(){
-  var L=view!=='setting'?curLesson():null;
-  var lines=L?['Майнд-карта урока: '+tabLabel(L),'Из чего состоит сеттинг · данные из «Свитка уроков»','']:['Из чего состоит сеттинг','Быстрая прокачка · шаг 2',''];
+  var lines=['Из чего состоит сеттинг','Быстрая прокачка · шаг 2',''];
   var p=val('project').trim();
   lines.push('Мой проект: '+(p||'(не указан)'),'');
-  if(L&&L.world)lines.push('Мир проекта: '+L.world,'');
   NODES.forEach(function(nd){
     var v=val(nd.id).trim();
     var parts=(v||'(пока пусто)').split(/\r?\n/);
@@ -865,42 +635,23 @@ $('btnCopy').addEventListener('click',function(){
 window.__buildText=buildText;
 
 /* ---------- print ---------- */
-function printSection(root,L,nodes,st,pageBreak){
-  var sec=el('section',pageBreak?'ps-page':'');
-  sec.appendChild(el('h1','',L?'Урок '+L.n:'Из чего состоит сеттинг'));
-  sec.appendChild(el('p','ps-sub',L?tabLabel(L)+' · карта из «Свитка уроков»':'Быстрая прокачка · шаг 2'));
-  var pr=(typeof settingState.project==='string'?settingState.project:'').trim();
-  sec.appendChild(el('p','ps-project','Мой проект: '+(pr||'________________')+(L&&L.world?'  ·  Мир проекта: '+L.world:'')));
-  nodes.forEach(function(nd){
+function buildPrint(){
+  var root=$('printSheet');root.textContent='';
+  root.appendChild(el('h1','','Из чего состоит сеттинг'));
+  root.appendChild(el('p','ps-sub','Быстрая прокачка · шаг 2'));
+  root.appendChild(el('p','ps-project','Мой проект: '+(val('project').trim()||'________________')));
+  NODES.forEach(function(nd){
     var box=el('div','ps-item');
     box.appendChild(el('h2','',nd.n+'. '+nd.title));
     box.appendChild(el('p','q',nd.q));
-    var v=(typeof st[nd.id]==='string'?st[nd.id]:'').trim();
+    var v=val(nd.id).trim();
     box.appendChild(el('p','a'+(v?'':' empty'),v||'не заполнено'));
-    sec.appendChild(box);
+    root.appendChild(box);
   });
-  sec.appendChild(el('p','ps-foot','Сначала реальные уроки, потом мир. Геймификация без фантика / t.me/game_kwest. © @gamify_guru'));
-  root.appendChild(sec);
+  root.appendChild(el('p','ps-foot','Сначала реальные уроки, потом мир. Геймификация без фантика / t.me/game_kwest. © @gamify_guru'));
 }
-var printAll=false;
-function buildPrint(){
-  var root=$('printSheet');root.textContent='';
-  if(printAll){
-    printSection(root,null,SETTING_NODES,settingState,false);
-    les.lessons.forEach(function(L){printSection(root,L,LESSON_NODES,L.map,true);});
-    return;
-  }
-  var L=view!=='setting'?curLesson():null;
-  printSection(root,L,NODES,state,false);
-}
-window.__buildPrint=function(all){printAll=!!all;buildPrint();printAll=false;return $('printSheet');};
 window.addEventListener('beforeprint',buildPrint);
-window.addEventListener('afterprint',function(){printAll=false;});
-$('btnPrint').addEventListener('click',function(){printAll=false;buildPrint();window.print();});
-$('btnPrintAll').addEventListener('click',function(){
-  printAll=true;buildPrint();window.print();
-  setTimeout(function(){printAll=false;},1500);
-});
+$('btnPrint').addEventListener('click',function(){buildPrint();window.print();});
 
 /* ---------- PNG export (canvas, offline) ---------- */
 function wrap(ctx,text,maxW){
@@ -986,14 +737,12 @@ function renderPng(){
     c.textBaseline='alphabetic';
     c.fillStyle='#ffa83a';c.font='700 24px Rubik, sans-serif';
     if('letterSpacing' in c)c.letterSpacing='3px';
-    var PL=view!=='setting'?curLesson():null;
-    c.fillText(PL?'КАРТА УРОКА · СВИТОК УРОКОВ':'БЫСТРАЯ ПРОКАЧКА · ШАГ 2',P,96);
+    c.fillText('БЫСТРАЯ ПРОКАЧКА · ШАГ 2',P,96);
     if('letterSpacing' in c)c.letterSpacing='0px';
     c.font='86px Lobster, cursive';c.fillStyle='#fff';
     c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=12;
-    if(PL){c.fillText('Майнд-',P,196);c.fillText('карта',P,282);c.fillStyle='#ffd166';c.fillText('урока '+PL.n,P,368);}
-    else{c.fillText('Из чего',P,196);c.fillText('состоит',P,282);
-    c.fillStyle='#ffd166';c.fillText('сеттинг',P,368);}
+    c.fillText('Из чего',P,196);c.fillText('состоит',P,282);
+    c.fillStyle='#ffd166';c.fillText('сеттинг',P,368);
     c.shadowBlur=0;
     /* project */
     var py=410;
@@ -1044,13 +793,11 @@ function renderPng(){
     rr(c,hubX,hubY,hubW,hubHH,28);
     var hg=c.createRadialGradient(W/2,hubY,10,W/2,hubY,340);hg.addColorStop(0,'#5a3cc4');hg.addColorStop(1,'#2a1c78');
     c.fillStyle=hg;c.fill();c.lineWidth=3;c.strokeStyle=complete()?'#ffd166':'rgba(255,190,150,.7)';c.stroke();
-    c.textAlign='center';c.fillStyle='#fff';c.font='62px Lobster, cursive';c.fillText(PL?'Урок '+PL.n:'Сеттинг',W/2,hubY+68);
+    c.textAlign='center';c.fillStyle='#fff';c.font='62px Lobster, cursive';c.fillText('Сеттинг',W/2,hubY+68);
     c.font='400 22px Rubik, sans-serif';c.fillStyle='#e4defb';
-    var HT=PL?hubText(PL):'Один мир на весь проект, не картинка на слайде';
-    while(c.measureText(HT).width>hubW-40&&HT.length>4)HT=HT.slice(0,-2).trim()+'…';
-    c.fillText(HT,W/2,hubY+108);
+    c.fillText('Один мир на весь проект, не картинка на слайде',W/2,hubY+108);
     c.fillStyle='#ffd166';c.font='600 20px Rubik, sans-serif';
-    c.fillText(complete()?(PL?'Карта урока собрана':'Мир собран'):'Собрано '+coreCount()+' из '+CORE.length,W/2,hubY+142);
+    c.fillText(complete()?'Мир собран':'Собрано '+coreCount()+' из '+CORE.length,W/2,hubY+142);
     c.textAlign='left';
 
     /* cards */
@@ -1112,9 +859,6 @@ $('btnPng').addEventListener('click',function(){
   renderPng().then(function(cv){
     var url=cv.toDataURL('image/png');
     $('exportImg').src=url;$('imgDownload').href=url;
-    var CL=view!=='setting'?curLesson():null;
-    $('imgDownload').setAttribute('download',CL?'lesson-'+CL.n+'-map.png':'setting-map.png');
-    $('imgTitle').textContent=CL?'Карта урока '+CL.n:'Ваша карта';
     btn.disabled=false;
     openOverlay($('imgOverlay'),$('imgDownload'));
   }).catch(function(){btn.disabled=false;toast('Не удалось собрать картинку');});
@@ -1146,15 +890,6 @@ document.addEventListener('keydown',function(e){
 buildNodes();
 sessionDone=complete();
 renderAll();
-var startView=les.active;
-syncLessons(false);
-if(startView&&startView!=='setting'&&les.lessons.some(function(l){return l.id===startView;}))switchView(startView,true);else renderTabs();
-$('btnImport').addEventListener('click',function(){syncLessons(true);});
-/* вернулись со «Свитка уроков» в этой же вкладке или в соседней: подтягиваем изменения */
-function autoSync(){if(document.querySelector('.overlay:not([hidden])'))return;var sv=readSvitok();if(sv.sig!==les.sig||(!sv.rows.length)!==!$('lessonsEmpty').hidden)syncLessons(false);}
-window.addEventListener('focus',autoSync);
-window.addEventListener('pageshow',function(e){if(e.persisted)autoSync();});
-window.addEventListener('storage',function(e){if(e.key===SVITOK_KEY||e.key===SVITOK_META)autoSync();});
 var rt=null;
 window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(drawPaths,60);});
 if(window.ResizeObserver){new ResizeObserver(function(){drawPaths();}).observe($('map'));}
