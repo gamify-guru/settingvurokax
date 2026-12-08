@@ -220,6 +220,7 @@ h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px,11.5
 .tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .view-info{margin:0 0 14px;color:var(--muted);font-size:15px}
 .view-info b{color:#fff}
+.view-info .view-link{color:var(--gold);font-weight:600;text-underline-offset:3px;white-space:nowrap}
 .actions-grid .wide{grid-column:1/-1}
 .lessons [hidden],.view-info[hidden],.example-line[hidden],.actions-grid [hidden],#sheetFromSvitok[hidden]{display:none!important}
 body.lesson-view .hub-title{font-size:40px}
@@ -456,8 +457,8 @@ function readSvitok(){
   rows=rows.filter(function(r){return r&&typeof r==='object';}).map(function(r){
     var rt=parseInt(r.rating,10);
     return {day:sstr(r.day),goal:sstr(r.goal),subject:sstr(r.subject),topic:sstr(r.topic).trim(),outcome:sstr(r.outcome).trim(),
-      game:sstr(r.game).trim(),scene:sstr(r.scene).trim(),played:!!r.played,rating:(rt>=1&&rt<=5)?rt:0,notes:sstr(r.notes).trim()};
-  }).filter(function(r){return !!(r.day||r.goal||r.subject||r.topic||r.outcome||r.game||r.scene||r.played||r.rating||r.notes);});
+      game:sstr(r.game).trim(),scene:sstr(r.scene).trim(),played:!!r.played,rating:(rt>=1&&rt<=5)?rt:0,notes:sstr(r.notes).trim(),link:sstr(r.link).trim()};
+  }).filter(function(r){return !!(r.day||r.goal||(r.subject&&r.subject!=='Английский язык')||r.topic||r.outcome||r.game||r.scene||r.played||r.rating||r.notes||r.link);});
   var world=sstr(m.world).trim();
   return {rows:rows,world:world,sig:JSON.stringify([rows,world])};
 }
@@ -479,7 +480,7 @@ function lessonSrc(r,world){
     l_outcome:r.outcome,
     l_game:r.game,
     l_when:when.join(' · '),
-    l_notes:r.notes
+    l_notes:r.notes+(r.link?(r.notes?'\n':'')+'Ссылка на урок: '+r.link:'')
   };
 }
 function syncLessons(manual){
@@ -497,7 +498,7 @@ function syncLessons(manual){
     old.forEach(function(l){if(!prev&&!used[l.id]&&!l.gone&&sigOf(l.src)===sigOf(src))prev=l;});
     if(!prev)old.forEach(function(l){if(!prev&&!used[l.id]&&!l.gone&&l.id===id)prev=l;});
     if(prev)used[prev.id]=true;
-    var L={id:id,n:i+1,day:r.day,topic:r.topic,subject:r.subject,goal:r.goal,world:sv.world,src:src,map:{},edited:{}};
+    var L={id:id,n:i+1,day:r.day,topic:r.topic,subject:r.subject,goal:r.goal,link:r.link,world:sv.world,src:src,map:{},edited:{}};
     LESSON_NODES.forEach(function(nd){
       var k=nd.id;
       if(prev&&prev.edited[k]&&sstr(prev.map[k])!==sstr(src[k])){L.map[k]=sstr(prev.map[k]);L.edited[k]=true;kept++;}
@@ -573,6 +574,8 @@ function switchView(id,quiet){
     vi.hidden=false;vi.textContent='';
     vi.appendChild(document.createTextNode('Карта '));var b1=el('b','',tabLabel(L));vi.appendChild(b1);
     vi.appendChild(document.createTextNode(L.gone?'. Этого урока больше нет в «Свитке уроков», карта сохранена из-за ваших правок.':'. Данные взяты из «Свитка уроков». Нажмите на кружок, чтобы поправить текст только в этой карте.'));
+    var href=safeLessonLink(L.link);
+    if(href){vi.appendChild(document.createTextNode(' '));var a=el('a','view-link','Открыть урок ↗');a.href=href;a.target='_blank';a.rel='noopener';vi.appendChild(a);}
   }else vi.hidden=true;
   $('btnClear').lastChild.textContent=L?'Очистить карту урока':'Очистить';
   buildNodes();
@@ -581,6 +584,7 @@ function switchView(id,quiet){
   renderTabs();
   if(!quiet)saveLessons();
 }
+function safeLessonLink(u){u=sstr(u).trim();if(!/^https?:\/\//i.test(u))return '';try{return new URL(u).href;}catch(e){return '';}}
 function hubText(L){
   var t=L.topic||L.subject||'Тема не указана';
   return cut(t,60);
